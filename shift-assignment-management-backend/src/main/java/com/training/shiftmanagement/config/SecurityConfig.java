@@ -1,4 +1,3 @@
-
 package com.training.shiftmanagement.config;
 
 import com.training.shiftmanagement.security.JwtAuthenticationFilter;
@@ -31,6 +30,7 @@ public class SecurityConfig {
 
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(List.of(
@@ -40,7 +40,12 @@ public class SecurityConfig {
             "http://127.0.0.1:3000",
             "http://127.0.0.1:4200",
             "http://127.0.0.1:5173",
-            "https://shift-flow-shift-assignment-management-nawxhqsy4-tarunkumar222.vercel.app"
+
+            // Existing Vercel URL
+            "https://shift-flow-shift-assignment-management-nawxhqsy4-tarunkumar222.vercel.app",
+
+            // Actual production Vercel URL
+            "https://shift-flow-shift-assignment-managem.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(
@@ -84,12 +89,12 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(
-    "/api/auth/**",
-    "/error",
-    "/swagger-ui/**",
-    "/swagger-ui.html",
-    "/v3/api-docs/**"
-).permitAll()
+                    "/api/auth/**",
+                    "/error",
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(
